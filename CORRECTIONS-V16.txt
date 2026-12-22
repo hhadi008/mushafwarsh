@@ -1,0 +1,41 @@
+VERSION 16 — مد اللين المهموز
+
+15 occurrences ajoutées dans Al-Baqara, dans شَےْء ou بِشَےْء.
+La lettre de lin reçoit une couleur mauve, une flèche et une carte dédiée.
+La sélection affiche le mot source et la référence du livre.
+
+RÉFÉRENCE ET CHOIX
+المغني المفيد في علم التجويد برواية ورش عن نافع من طريق الأزرق
+Page imprimée 147, soit page PDF 148 du document fourni.
+Le profil exposé ici suit le tawassut du livre : 4 temps en liaison.
+Pour une hamza terminale, le livre permet 4 ou 6 temps à l'arrêt sur le mot.
+Les 15 mots du corpus se trouvent à l'intérieur des versets. Le mode arrêt
+de l'application désigne l'arrêt en fin de verset : ces mots restent donc
+lus en liaison (4 temps) dans les deux modes. Le lecteur ne simule pas
+l'arrêt volontaire sur chaque mot ; la carte en explique la distinction.
+
+CONDITIONS ET EXCEPTIONS
+Waw ou ya portant un sukun explicite, précédé d'une fatha et suivi d'une
+hamza dans le même mot. La ya source ے est reconnue sans changer le texte.
+Les lettres de madd et le lin ordinaire sans hamza ne sont pas assimilés.
+Les exemples موئلا et الموءودة sont exclus conformément au livre.
+سوءات reçoit une explication distincte des combinaisons lin/badal, sans
+choix automatique indépendant. Ces exceptions sont testées séparément ;
+elles ne sont pas présentes dans les deux sourates livrées.
+
+VÉRIFICATIONS
+python -B scripts/test_lin_mahmuz.py
+python -B scripts/test_naql.py
+node scripts/regression.cjs
+node scripts/check_tajwid.cjs
+node scripts/check_damma.cjs
+Les tests vérifient les exemples, exclusions, modes, cibles et anciennes
+annotations. Les règles v15 sont conservées à l'identique hors ajout.
+Les empreintes des contours et les 3206 améliorations de damma passent.
+Vérification visuelle : Al-Baqara 20, groupe contenant شَےْء, modes arrêt
+et liaison, carte, flèche, mot et référence. Capture jointe aux livrables.
+
+UTILISATION
+Extraire le ZIP et servir le dossier par HTTP comme pour les versions
+précédentes. Le double-clic sur index.html ne suffit pas pour charger
+les fichiers JSON. Cette version ne constitue pas un audit complet du tajwid.

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#163f38">
+  <meta name="description" content="الفاتحة والبقرة برواية ورش عن نافع، مع تلوين أحكام مختارة وشرحها بالأسهم عند الضغط على الآية.">
+  <title>مصحف ورش · البقرة</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%23163f38'/%3E%3Cpath d='M9 12q8-3 15 2 7-5 15-2v23q-8-3-15 2-7-5-15-2zM24 14v23' fill='none' stroke='%23dcc697' stroke-width='2.5'/%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/warsh.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=16">
+  <script src="word-glyphs.js?v=14" defer></script>
+  <script src="app.js?v=16" defer></script>
+</head>
+<body>
+  <header class="masthead"><div class="brand"><span class="brand-mark" aria-hidden="true">۞</span><div><strong>مصحف ورش</strong><small>ورش عن نافع · طريق الأزرق</small></div></div><button class="quiet" id="sources">المصادر</button></header>
+  <main>
+    <nav class="surah-tabs" aria-label="اختيار السورة"><button id="choose-baqara" aria-pressed="true">٢ · البقرة</button><button id="choose-fatiha" aria-pressed="false">١ · الفاتحة</button></nav>
+    <section class="intro"><span class="eyebrow">اقرأ وتعلّم أحكام التلاوة</span><h1 id="surah-title">سورة البقرة</h1><p>اضغط على أي آية لترى أحكامها والأسهم التي تشير إلى مواضعها.</p></section>
+    <section class="reader" id="reader" aria-label="قراءة سورة البقرة">
+      <div class="reader-tools"><div class="switcher" aria-label="طريقة العرض"><button id="page-mode" aria-pressed="true">عرض الصفحة</button><button id="verse-mode" aria-pressed="false">عرض الآيات</button></div><div class="font-tools"><button id="smaller" aria-label="تصغير الخط">أ−</button><button id="larger" aria-label="تكبير الخط">أ+</button></div></div>
+      <div class="color-controls"><label><input id="tajwid-colors" type="checkbox" checked> ألوان التجويد</label><label class="damma-control"><input id="clear-damma" type="checkbox" checked> وضوح الضمة</label><div class="reading-condition" aria-label="طريقة قراءة الآيات"><button id="reading-waqf" aria-pressed="true">الوقف على رؤوس الآيات</button><button id="reading-wasl" aria-pressed="false">وصل الآيات</button></div></div>
+      <p id="reading-scope" class="scope-note" hidden>وضع الوصل يعرض أحكامًا مختارة داخل الآية؛ أحكام الربط بين آيتين غير مكتملة في هذه النسخة.</p>
+      <div id="baqara-navigation" class="reader-navigation">
+        <form id="verse-jump"><label for="verse-number">الآية</label><input id="verse-number" type="text" inputmode="numeric" maxlength="3" value="1" aria-describedby="verse-jump-error"><button type="submit">انتقل</button></form>
+        <button id="save-position" aria-pressed="false">حفظ موضع القراءة</button><button id="resume-position" hidden>الموضع المحفوظ</button>
+      </div>
+      <p id="verse-jump-error" class="page-error" role="alert" hidden>اختر آية من ١ إلى ٢٨٦.</p>
+      <div class="mushaf-heading"><span id="mushaf-name">البقرة</span><span id="mushaf-juzz">الجزء ١</span></div>
+      <p id="basmala" class="basmala">بسم الله الرحمن الرحيم</p>
+      <div id="verses" class="verses page-view" aria-busy="true"><p class="loading" role="status">جارٍ تحميل الآيات…</p></div>
+      <p class="touch-note"><span aria-hidden="true">◈</span> اضغط على الآية لفتح أحكام التجويد</p>
+      <div id="page-navigation" class="reader-pagination"><button id="page-previous">الصفحة السابقة</button><span id="page-status" role="status" aria-live="polite"></span><button id="page-next">الصفحة التالية</button></div>
+      <div id="page-number" class="page-number">٢</div>
+      <p id="page-layout-note" class="reader-note">تجميع حسب صفحة بداية الآية؛ تُعرض الآيات كاملة، ولا يطابق التنسيق الصفحة المطبوعة.</p>
+      <p id="bookmark-status" class="reader-note" role="status"></p>
+    </section>
+    <details class="color-legend" open><summary>دليل ألوان التجويد</summary><ul id="legend-items"></ul><p id="color-context">لون المد العارض للسكون يُطبّق عند الوقف على رأس الآية.</p><p>ألوان تعليمية لأحكام مختارة؛ المد الطبيعي والإظهار والترقيق تبقى باللون الأصلي. افتح الآية لمعرفة الحكم وموضعه.</p></details>
+    <section class="listening" id="fatiha-listening" aria-label="الاستماع إلى سورة الفاتحة" hidden><div class="audio-heading"><div><span class="eyebrow">استمع للتلاوة</span><h2>ياسين الجزائري</h2><p>ورش عن نافع · الفاتحة</p></div><label class="repeat"><input id="repeat" type="checkbox"> تكرار السورة</label></div><audio id="audio" controls preload="metadata" src="audio/fatiha-yassine.mp3">متصفحك لا يدعم تشغيل الصوت.</audio><p id="audio-error" hidden role="alert">تعذر تشغيل التسجيل. <a href="https://surahquran.org/sheikh-140-sora-1-mp3.html" target="_blank" rel="noopener">مصدر التلاوة</a></p></section>
+    <footer>الفاتحة والبقرة · ورش عن نافع · طريق الأزرق</footer>
+  </main>
+  <dialog id="tajwid-dialog" aria-labelledby="tajwid-title">
+    <div class="dialog-head"><div><span class="eyebrow" id="tajwid-surah">سورة البقرة · ورش عن نافع</span><h2 id="tajwid-title">أحكام الآية</h2></div><button class="close" id="close-tajwid" aria-label="إغلاق النافذة">×</button></div>
+    <div class="dialog-reading reading-condition" aria-label="طريقة قراءة الآية"><button id="dialog-waqf" aria-pressed="true">الوقف على رأس الآية</button><button id="dialog-wasl" aria-pressed="false">وصل الآيات</button><label class="damma-control"><input id="dialog-clear-damma" type="checkbox" checked> وضوح الضمة</label><div class="font-tools dialog-font-tools" aria-label="حجم خط الآية"><button id="dialog-smaller" aria-label="تصغير خط الآية">أ−</button><button id="dialog-larger" aria-label="تكبير خط الآية">أ+</button></div></div>
+    <p id="dialog-reading-scope" class="scope-note" hidden>أحكام الربط بين آيتين غير مكتملة في هذه النسخة.</p>
+    <div class="annotation-pages" id="segment-controls" hidden><button id="previous-segment" aria-label="مجموعة الكلمات السابقة">‹</button><span id="segment-status" role="status"></span><select id="segment-select" aria-label="الانتقال إلى مجموعة كلمات"></select><button id="next-segment" aria-label="مجموعة الكلمات التالية">›</button></div>
+    <div class="annotation-diagram" id="annotation-diagram">
+      <div id="annotations-top" class="annotation-row annotation-top"></div>
+      <div id="selected-verse" class="selected-verse"></div>
+      <div id="annotations-bottom" class="annotation-row annotation-bottom"></div>
+      <svg id="tajwid-arrows" aria-hidden="true" focusable="false"></svg>
+    </div>
+    <div class="annotation-footer">
+      <div class="annotation-pages" id="rule-page-controls" hidden><button id="previous-rule-page" aria-label="الأحكام السابقة">‹</button><span id="rule-page-status"></span><button id="next-rule-page" aria-label="الأحكام التالية">›</button></div>
+      <div id="rule-explanation" class="rule-explanation" aria-live="polite"><div id="rule-context" class="rule-context" aria-label="الكلمات المتعلقة بالحكم" dir="rtl" hidden></div><p id="rule-explain-text">اضغط على بطاقة الحكم لقراءة الشرح.</p><p id="rule-reference" class="reference-note" hidden></p><a id="rule-source" target="_blank" rel="noopener" hidden>مرجع الحكم ↗</a></div>
+      <div class="verse-navigation"><button id="previous-verse">الآية السابقة</button><button id="next-verse">الآية التالية</button></div>
+    </div>
+  </dialog>
+  <dialog id="sources-dialog" aria-labelledby="sources-title"><div class="dialog-head"><h2 id="sources-title">المصادر</h2><button class="close" id="close-sources" aria-label="إغلاق المصادر">×</button></div><div class="dialog-scroll source-copy">
+    <h3>نص القرآن وخطه</h3><p>النص والخط من بيانات ورش، الإصدار ١٠، المطابقة لمصدر الفاتحة. كلمات البقرة محفوظة كما وردت، مع فصل علامات ترقيم الآيات عن النص.</p><a href="https://github.com/ibnhazm/KFGQPC" target="_blank" rel="noopener">مصدر بيانات ورش والخط ↗</a>
+    <h3>ترقيم البقرة</h3><p>ترقيم البقرة هنا يوافق المصحف المرفق: ٢٨٦ آية. بيانات المصدر تستعمل العد المدني الأخير: ٢٨٥ آية. يختلف موضع الفصل بعد «ألم»، وبين الآيتين ٢٠٠ و٢٠١، وداخل آية الكرسي؛ لم تتغير كلمات التلاوة.</p>
+    <h3>شرح التجويد</h3><p>شروح تعليمية مختصرة لأحكام مختارة. مخارج الحروف وصفاتها مستندة إلى لوحات الدكتور أيمن رشدي سويد، مع مراجع رواية ورش من طريق الأزرق للأحكام الخاصة. لا تمثل البطاقات حصرًا لجميع أوجه القراءة والتحريرات.</p><ul>
+      <li><a href="https://faculty.ksu.edu.sa/sites/default/files/ltjwyd_lmswr_4.pdf" target="_blank" rel="noopener">لوحات التجويد المصور · أيمن رشدي سويد ↗</a></li>
+      <li><a href="https://linktr.ee/dr.aymanswaid" target="_blank" rel="noopener">دروس الدكتور أيمن سويد الرسمية ↗</a></li>
+      <li><a href="https://dr-nadyelkot.com/book7_page/أصول-رواية-ورش-عن-نافع/المد-المنفصل/" target="_blank" rel="noopener">أصول رواية ورش · المدود ↗</a></li>
+      <li><a href="https://gcp.islamweb.net/ar/library/content/245/30/باب-مذاهبهم-في-الراءات" target="_blank" rel="noopener">الوافي في شرح الشاطبية · الراءات ↗</a></li>
+      <li><a href="https://dr-nadyelkot.com/book7_page/باب-اللامات/" target="_blank" rel="noopener">باب اللامات عند الأزرق ↗</a></li>
+      <li><a href="https://gcp.islamweb.net/ar/library/content/245/27/باب-أحكام-النون-الساكنة-والتنوين" target="_blank" rel="noopener">الوافي · النون الساكنة والتنوين ↗</a></li>
+    </ul>
+    <h3>الفاتحة والتلاوة</h3><p>شروح الفاتحة الأصلية محفوظة، مع التسجيل الأصلي لياسين الجزائري.</p><ul><li><a href="https://d1.islamhouse.com/data/ar/ih_books/single_010/ar-elbasit.pdf" target="_blank" rel="noopener">البسيط في أحكام التجويد ↗</a></li><li><a href="https://arabic-keyboard.info/books/ar/read-book/إتحاف-فضلاء-البشر-في-القراءات-الأربعة-عشر" target="_blank" rel="noopener">إتحاف فضلاء البشر ↗</a></li><li><a href="https://surahquran.org/sheikh-140-sora-1-mp3.html" target="_blank" rel="noopener">مصدر التلاوة ↗</a></li></ul>
+  </div></dialog>
+</body>
+</html>

@@ -1,0 +1,275 @@
+{
+  "reference": "المغني المفيد، الصفحة المطبوعة 97 / PDF 98",
+  "cases": [
+    {
+      "application_ayah": 10,
+      "source_ayahs": [
+        9
+      ],
+      "word_index": 8,
+      "word": "اَلِيمُۢ",
+      "next_word": "بِمَا"
+    },
+    {
+      "application_ayah": 18,
+      "source_ayahs": [
+        17
+      ],
+      "word_index": 0,
+      "word": "صُمُّۢ",
+      "next_word": "بُكْمٌ"
+    },
+    {
+      "application_ayah": 19,
+      "source_ayahs": [
+        18
+      ],
+      "word_index": 17,
+      "word": "مُحِيطُۢ",
+      "next_word": "بِالْكٰ۪فِرِينَۖ"
+    },
+    {
+      "application_ayah": 41,
+      "source_ayahs": [
+        40
+      ],
+      "word_index": 9,
+      "word": "كَافِرِۢ",
+      "next_word": "بِهِۦۖ"
+    },
+    {
+      "application_ayah": 68,
+      "source_ayahs": [
+        67
+      ],
+      "word_index": 17,
+      "word": "عَوَانُۢ",
+      "next_word": "بَيْنَ"
+    },
+    {
+      "application_ayah": 87,
+      "source_ayahs": [
+        86
+      ],
+      "word_index": 18,
+      "word": "رَسُولُۢ",
+      "next_word": "بِمَا"
+    },
+    {
+      "application_ayah": 88,
+      "source_ayahs": [
+        87
+      ],
+      "word_index": 2,
+      "word": "غُلْفُۢۖ",
+      "next_word": "بَل"
+    },
+    {
+      "application_ayah": 95,
+      "source_ayahs": [
+        94
+      ],
+      "word_index": 2,
+      "word": "أَبَداَۢ",
+      "next_word": "بِمَا"
+    },
+    {
+      "application_ayah": 95,
+      "source_ayahs": [
+        94
+      ],
+      "word_index": 7,
+      "word": "عَلِيمُۢ",
+      "next_word": "بِالظَّٰلِمِينَۖ"
+    },
+    {
+      "application_ayah": 96,
+      "source_ayahs": [
+        95
+      ],
+      "word_index": 22,
+      "word": "بَصِيرُۢ",
+      "next_word": "بِمَا"
+    },
+    {
+      "application_ayah": 99,
+      "source_ayahs": [
+        98
+      ],
+      "word_index": 3,
+      "word": "ءَايَٰتِۢ",
+      "next_word": "بَيِّنَٰتٖۖ"
+    },
+    {
+      "application_ayah": 154,
+      "source_ayahs": [
+        153
+      ],
+      "word_index": 7,
+      "word": "أَمْوَٰتُۢۖ",
+      "next_word": "بَلَ"
+    },
+    {
+      "application_ayah": 171,
+      "source_ayahs": [
+        170
+      ],
+      "word_index": 12,
+      "word": "صُمُّۢ",
+      "next_word": "بُكْمٌ"
+    },
+    {
+      "application_ayah": 176,
+      "source_ayahs": [
+        175
+      ],
+      "word_index": 12,
+      "word": "شِقَاقِۢ",
+      "next_word": "بَعِيدٖۖ"
+    },
+    {
+      "application_ayah": 178,
+      "source_ayahs": [
+        177
+      ],
+      "word_index": 20,
+      "word": "فَاتِّبَاعُۢ",
+      "next_word": "بِالْمَعْرُوفِ"
+    },
+    {
+      "application_ayah": 207,
+      "source_ayahs": [
+        205
+      ],
+      "word_index": 9,
+      "word": "رَءُوفُۢ",
+      "next_word": "بِالْعِبَادِۖ"
+    },
+    {
+      "application_ayah": 211,
+      "source_ayahs": [
+        209
+      ],
+      "word_index": 6,
+      "word": "اٰيَةِۢ",
+      "next_word": "بَيِّنَةٖۖ"
+    },
+    {
+      "application_ayah": 213,
+      "source_ayahs": [
+        211
+      ],
+      "word_index": 31,
+      "word": "بَغْياَۢ",
+      "next_word": "بَيْنَهُمْۖ"
+    },
+    {
+      "application_ayah": 217,
+      "source_ayahs": [
+        215
+      ],
+      "word_index": 14,
+      "word": "وَكُفْرُۢ",
+      "next_word": "بِهِۦ"
+    },
+    {
+      "application_ayah": 229,
+      "source_ayahs": [
+        227
+      ],
+      "word_index": 2,
+      "word": "فَإِمْسَاكُۢ",
+      "next_word": "بِمَعْرُوفٍ"
+    },
+    {
+      "application_ayah": 229,
+      "source_ayahs": [
+        227
+      ],
+      "word_index": 5,
+      "word": "تَسْرِيحُۢ",
+      "next_word": "بِإِحْسَٰنٖۖ"
+    },
+    {
+      "application_ayah": 233,
+      "source_ayahs": [
+        231
+      ],
+      "word_index": 24,
+      "word": "وَٰلِدَةُۢ",
+      "next_word": "بِوَلَدِهَا"
+    },
+    {
+      "application_ayah": 236,
+      "source_ayahs": [
+        234
+      ],
+      "word_index": 20,
+      "word": "مَتَٰعاَۢ",
+      "next_word": "بِالْمَعْرُوفِۖ"
+    },
+    {
+      "application_ayah": 241,
+      "source_ayahs": [
+        239
+      ],
+      "word_index": 1,
+      "word": "مَتَٰعُۢ",
+      "next_word": "بِالْمَعْرُوفِۖ"
+    },
+    {
+      "application_ayah": 246,
+      "source_ayahs": [
+        244
+      ],
+      "word_index": 52,
+      "word": "عَلِيمُۢ",
+      "next_word": "بِالظَّٰلِمِينَۖ"
+    },
+    {
+      "application_ayah": 249,
+      "source_ayahs": [
+        247
+      ],
+      "word_index": 22,
+      "word": "غَرْفَةَۢ",
+      "next_word": "بِيَدِهِۦۖ"
+    },
+    {
+      "application_ayah": 249,
+      "source_ayahs": [
+        247
+      ],
+      "word_index": 54,
+      "word": "كَثِيرَةَۢ",
+      "next_word": "بِإِذْنِ"
+    },
+    {
+      "application_ayah": 265,
+      "source_ayahs": [
+        264
+      ],
+      "word_index": 11,
+      "word": "جَنَّةِۢ",
+      "next_word": "بِرُبْوَةٍ"
+    },
+    {
+      "application_ayah": 282,
+      "source_ayahs": [
+        281
+      ],
+      "word_index": 12,
+      "word": "كَاتِبُۢ",
+      "next_word": "بِالْعَدْلِۖ"
+    },
+    {
+      "application_ayah": 282,
+      "source_ayahs": [
+        281
+      ],
+      "word_index": 118,
+      "word": "فُسُوقُۢ",
+      "next_word": "بِكُمْۖ"
+    }
+  ]
+}

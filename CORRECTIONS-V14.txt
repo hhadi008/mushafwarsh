@@ -1,0 +1,43 @@
+VERSION 14 — LISIBILITÉ CIBLÉE DE LA DAMMA
+30 octobre 2026
+
+Le mode « وضوح الضمة » agrandit de 60 % les contours de damma repérés et les
+épaissit légèrement. La taille des lettres reste identique. L’effet est actif
+par défaut, dans le lecteur et les cartes de tajwid ; les deux commandes
+restent synchronisées et le choix est conservé dans le navigateur.
+Décocher l’option rétablit les contours d’origine.
+
+TRAITEMENT
+- Repérage de cinq variantes de contours existants de la police Warsh fournie.
+- 3 200 contours repérés dans Al-Baqara et 6 dans Al-Fatiha.
+- Les contours combinés avec une lettre ou une hamza sont séparés pour
+  appliquer l’accentuation à la seule damma.
+- L’agrandissement garde le bas du signe en place pour limiter le rapprochement
+  avec la lettre ou la shadda située dessous.
+- Les signes composites de hamzat al-wasl gardent leur tracé spécifique : aucun
+  signe n’est remplacé par une nouvelle forme de damma.
+- Les couleurs de tajwid sont conservées. Ce réglage est une aide visuelle.
+
+VÉRIFICATIONS EFFECTUÉES
+- Comparaison avec le ZIP v13 : texte, contours d’origine et ancres identiques
+  dans les 49 fichiers de tracés. Annotations, polices et audio inchangés.
+- Tests des 3 206 contours repérés, des empreintes des tracés sources, de la
+  reproductibilité du repérage et d’un contre-exemple sans damma.
+- Tests du contour combiné d’أُنزِلَ : lettre et hamza sans agrandissement,
+  damma seule agrandie, retour exact au tracé source quand l’option est coupée.
+- Tests du réglage mémorisé, de la synchronisation et de la couleur.
+- Tests de non-régression du tajwid, de la navigation et de la sauvegarde.
+- Comparaison visuelle dans le navigateur avec et sans l’option sur Al-Baqara 3.
+
+COMMANDES, DANS LE DOSSIER DU PROJET
+node scripts/check_damma.cjs
+node scripts/check_tajwid.cjs
+node scripts/regression.cjs
+
+Si les tracés sont régénérés avec scripts/build_baqara.py, lancer ensuite :
+node scripts/build_damma.cjs
+Ce script ajoute les repères de damma sans réécrire leurs contours sources.
+La commande --annotations-only ne nécessite pas cette étape.
+
+Les familles de règles prévues pour les étapes suivantes ne sont pas ajoutées
+par cette version. Le contrôle sur téléphone physique reste à réaliser.

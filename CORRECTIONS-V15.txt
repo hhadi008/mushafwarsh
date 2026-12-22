@@ -1,0 +1,56 @@
+VERSION 15 — CARTES DE NAQL
+
+214 contextes repérés dans Al-Baqara :
+- 73 transferts vers la lām de l’article ;
+- 78 transferts entre deux mots vers une consonne ;
+- 52 transferts après tanwīn à l’intérieur d’un verset ;
+- 11 transferts lors de la liaison de deux versets, réservés au mode liaison.
+
+AFFICHAGE
+Une couleur turquoise signale le caractère receveur. La carte indique la
+règle et son contexte ; la flèche vise le caractère qui reçoit la voyelle.
+La sélection affiche les mots concernés et les pages de référence du livre.
+Le contexte est un fragment continu du texte fourni. Aux frontières de
+versets, la fin du premier et le début du suivant sont affichés avec le
+repère de fin du premier verset.
+La référence est locale et textuelle : aucun PDF supplémentaire n’est requis
+pour utiliser le lecteur. Le livre complet n’est pas inclus dans ce ZIP.
+
+CONDITIONS ET PORTÉE
+Le repérage utilise l’écriture déjà vocalisée et les particularités du corpus
+Warsh fourni. Il ne transforme pas un texte arabe quelconque en lecture Warsh.
+Les hamzas écrites, hamzat al-wasl, lettres de madd et graphies de deux hamzas
+ne sont pas assimilées automatiquement à du naql.
+Le tanwīn est pris en compte même si la lettre porte une shadda ou une hamza.
+Dans le mode arrêt, l’arrêt est en fin de verset : les liaisons internes au
+verset restent considérées. Un arrêt volontaire entre deux mots exige une
+analyse d’arrêt/reprise distincte ; l’application ne simule pas tous ces cas.
+Les cas hors des deux sourates et les autres familles de règles ne sont pas
+ajoutés par cette version. La liste des contextes figure dans NAQL-V15-CAS.txt.
+
+RÉFÉRENCE
+المغني المفيد في علم التجويد برواية ورش عن نافع من طريق الأزرق
+Pages imprimées 157-159, soit pages PDF 158-160 du fichier fourni.
+La distinction du naql avec la rencontre de deux hamzas a aussi été vérifiée
+au début du chapitre suivant, page imprimée 160 / PDF 161.
+
+VÉRIFICATIONS
+python -B scripts/test_naql.py
+node scripts/check_tajwid.cjs
+node scripts/check_damma.cjs
+node scripts/regression.cjs
+
+Les tests couvrent les exemples, les contre-exemples, le changement
+arrêt/liaison, les couleurs, le contexte et la référence affichée.
+Les empreintes des anciennes règles d’Al-Baqara sont comparées à la version 14 :
+aucune ancienne règle n’est supprimée ou modifiée.
+Le texte, les polices, les contours, l’audio, les annotations d’Al-Fatiha et
+l’amélioration de la damma sont conservés.
+Les vérifications dans le navigateur portent sur Al-Baqara 112 (من أسلم)
+et sur la liaison 106 -> 107 (قدير ألم).
+
+RÉGÉNÉRATION
+python -B scripts/build_baqara.py --annotations-only
+La génération des seules annotations ne modifie pas les tracés de damma.
+Une génération complète des tracés doit toujours être suivie de :
+node scripts/build_damma.cjs

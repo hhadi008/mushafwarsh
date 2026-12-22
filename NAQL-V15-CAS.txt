@@ -1,0 +1,219 @@
+NAQL — VERSION 15 : CAS INTÉGRÉS
+Numérotation de l’application. Le texte est repris sans modification.
+Référence : المغني المفيد، pages imprimées 157-159 ; PDF 158-160.
+Vérification technique des conditions et ancres ; cette liste ne certifie pas tout le tajwid du corpus.
+
+Al-Baqara 4 [lām de l’article] وَبِالَاخِرَةِ
+Al-Baqara 8 [lām de l’article] اِ۬لَاخِرِ
+Al-Baqara 10 [après tanwīn] عَذَابٌ | اَلِيمُۢ
+Al-Baqara 11 [lām de l’article] اِ۬لَارْضِ
+Al-Baqara 14 [entre deux mots] خَلَوِاْ | اِلَىٰ
+Al-Baqara 22 [lām de l’article] اُ۬لَارْضَ
+Al-Baqara 25 [lām de l’article] اَ۬لَانْهَٰرُۖ
+Al-Baqara 27 [lām de l’article] اِ۬لَارْضِۖ
+Al-Baqara 29 [lām de l’article] اِ۬لَارْضِ
+Al-Baqara 30 [lām de l’article] اِ۬لَارْضِ
+Al-Baqara 31 [lām de l’article] اَ۬لَاسْمَآءَ
+Al-Baqara 33 [lām de l’article] وَالَارْضِ
+Al-Baqara 33 [entre deux mots] أَلَمَ | اَقُل
+Al-Baqara 35 [entre deux mots] اُ۟سْكُنَ | اَنتَ
+Al-Baqara 36 [lām de l’article] اِ۬لَارْضِ
+Al-Baqara 36 [après tanwīn] وَمَتَٰعٌ | اِلَىٰ
+Al-Baqara 45 [après tanwīn] لَكَبِيرَةٌ | اِلَّا
+Al-Baqara 49 [entre deux mots] مِّنَ | اٰلِ
+Al-Baqara 53 [entre deux mots] وَإِذَ | اٰتَيْنَا
+Al-Baqara 60 [lām de l’article] اِ۬لَارْضِ
+Al-Baqara 61 [lām de l’article] اُ۬لَارْضُ
+Al-Baqara 62 [lām de l’article] اِ۬لَاخِرِ
+Al-Baqara 62 [entre deux mots] مَنَ | اٰمَنَ
+Al-Baqara 63 [entre deux mots] وَإِذَ | اَخَذْنَا
+Al-Baqara 67 [entre deux mots] أَنَ | اَكُونَ
+Al-Baqara 71 [lām de l’article] اُ۬لَارْضَ
+Al-Baqara 71 [lām de l’article] اُ۬لَٰنَ
+Al-Baqara 74 [lām de l’article] اُ۬لَانْهَٰرُۖ
+Al-Baqara 74 [entre deux mots] أَوَ | اَشَدُّ
+Al-Baqara 79 [entre deux mots] كَتَبَتَ | اَيْدِيهِمْۖ
+Al-Baqara 80 [entre deux mots] قُلَ | اَتَّخَذتُّمْ
+Al-Baqara 83 [entre deux mots] وَإِذَ | اَخَذْنَا
+Al-Baqara 84 [entre deux mots] وَإِذَ | اَخَذْنَا
+Al-Baqara 85 [lām de l’article] بِالِاثْمِ
+Al-Baqara 86 [lām de l’article] بِالَاخِرَةِ
+Al-Baqara 87 [entre deux mots] وَلَقَدَ | اٰتَيْنَا
+Al-Baqara 90 [après tanwīn] بَغْياً | اَنْ
+Al-Baqara 93 [entre deux mots] وَإِذَ | اَخَذْنَا
+Al-Baqara 94 [lām de l’article] اُ۬لَاخِرَةُ
+Al-Baqara 94 [entre deux mots] قُلِ | اِن
+Al-Baqara 95 [entre deux mots] قَدَّمَتَ | اَيْدِيهِمْۖ
+Al-Baqara 99 [entre deux mots] وَلَقَدَ | اَنزَلْنَآ
+Al-Baqara 100 [entre deux mots] بَلَ | اَكْثَرُهُمْ
+Al-Baqara 102 [lām de l’article] اِ۬لَاخِرَةِ
+Al-Baqara 102 [entre deux mots] مِنَ | اَحَدٍ
+Al-Baqara 102 [entre deux mots] مِنَ | اَحَدٍ
+Al-Baqara 102 [après tanwīn] اَحَدٍ | اِلَّا
+Al-Baqara 103 [entre deux mots] وَلَوَ | اَنَّهُمُۥٓ
+Al-Baqara 104 [après tanwīn] عَذَابٌ | اَلِيمٞۖ
+Al-Baqara 105 [entre deux mots] مِنَ | اَهْلِ
+Al-Baqara 106 [entre deux mots] مِنَ | اٰيَةٍ
+Al-Baqara 106 [entre deux mots] تَعْلَمَ | اَنَّ
+Al-Baqara 106 [après tanwīn] اٰيَةٍ | اَوْ
+Al-Baqara 106 -> 107 [entre deux versets (liaison seulement)] قَدِيرٌۖ | اَلَمْ
+Al-Baqara 107 [lām de l’article] وَالَارْضِ
+Al-Baqara 107 [entre deux mots] تَعْلَمَ | اَنَّ
+Al-Baqara 107 -> 108 [entre deux versets (liaison seulement)] نَصِيرٍۖ | اَمْ
+Al-Baqara 108 [lām de l’article] بِالِايمَٰنِ
+Al-Baqara 109 [entre deux mots] مِّنَ | اَهْلِ
+Al-Baqara 111 [après tanwīn] هُوداً | اَوْ
+Al-Baqara 112 [entre deux mots] مَنَ | اَسْلَمَ
+Al-Baqara 114 [lām de l’article] اِ۬لَاخِرَةِ
+Al-Baqara 114 [entre deux mots] وَمَنَ | اَظْلَمُ
+Al-Baqara 116 [lām de l’article] وَالَارْضِۖ
+Al-Baqara 117 [lām de l’article] وَالَارْضِۖ
+Al-Baqara 118 [lām de l’article] اَ۬لَايَٰتِ
+Al-Baqara 119 [entre deux mots] عَنَ | اَصْحَٰبِ
+Al-Baqara 120 [entre deux mots] قُلِ | اِنَّ
+Al-Baqara 126 [lām de l’article] اِ۬لَاخِرِۖ
+Al-Baqara 126 [entre deux mots] وَارْزُقَ | اَهْلَهُۥ
+Al-Baqara 126 [entre deux mots] مَنَ | اٰمَنَ
+Al-Baqara 126 [après tanwīn] بَلَداً | اٰمِناٗ
+Al-Baqara 130 [lām de l’article] اِ۬لَاخِرَةِ
+Al-Baqara 135 [après tanwīn] هُوداً | اَوْ
+Al-Baqara 136 [lām de l’article] وَالَاسْبَاطِ
+Al-Baqara 137 [entre deux mots] فَإِنَ | اٰمَنُواْ
+Al-Baqara 138 [entre deux mots] وَمَنَ | اَحْسَنُ
+Al-Baqara 139 [entre deux mots] قُلَ | اَتُحَآجُّونَنَا
+Al-Baqara 140 [lām de l’article] وَالَاسْبَاطَ
+Al-Baqara 140 [entre deux mots] قُلَ | آٰنتُمُۥٓ
+Al-Baqara 140 [entre deux mots] وَمَنَ | اَظْلَمُ
+Al-Baqara 140 [après tanwīn] هُوداً | اَوْ
+Al-Baqara 143 [après tanwīn] لَكَبِيرَةً | اِلَّا
+Al-Baqara 145 [entre deux mots] وَلَئِنَ | اَتَيْتَ
+Al-Baqara 148 [après tanwīn] جَمِيعاًۖ | اِنَّ
+Al-Baqara 150 [après tanwīn] حُجَّةٌ | اِلَّا
+Al-Baqara 154 [entre deux mots] بَلَ | اَحْيَآءٞۖ
+Al-Baqara 155 [lām de l’article] اَ۬لَامْوَٰلِ
+Al-Baqara 155 [lām de l’article] وَالَانفُسِ
+Al-Baqara 158 -> 159 [entre deux versets (liaison seulement)] عَلِيمٌۖ | اِنَّ
+Al-Baqara 161 [après tanwīn] كُفَّارٌ | ا۟وْلَٰٓئِكَ
+Al-Baqara 164 [lām de l’article] وَالَارْضِ
+Al-Baqara 164 [lām de l’article] اِ۬لَارْضَ
+Al-Baqara 164 [lām de l’article] وَالَارْضِ
+Al-Baqara 166 [lām de l’article] اُ۬لَاسْبَٰبُۖ
+Al-Baqara 167 [entre deux mots] لَوَ | اَنَّ
+Al-Baqara 168 [lām de l’article] اِ۬لَارْضِ
+Al-Baqara 168 -> 169 [entre deux versets (liaison seulement)] مُّبِينٌۖ | اِنَّمَا
+Al-Baqara 173 -> 174 [entre deux versets (liaison seulement)] رَّحِيمٌۖ | اِنَّ
+Al-Baqara 174 [après tanwīn] قَلِيلاً | ا۟وْلَٰٓئِكَ
+Al-Baqara 174 [après tanwīn] عَذَابٌ | اَلِيمٌۖ
+Al-Baqara 174 -> 175 [entre deux versets (liaison seulement)] اَلِيمٌۖ | ا۟وْلَٰٓئِكَ
+Al-Baqara 177 [lām de l’article] اِ۬لَاخِرِ
+Al-Baqara 177 [entre deux mots] مَنَ | اٰمَنَ
+Al-Baqara 178 [lām de l’article] وَالُانث۪ىٰ
+Al-Baqara 178 [lām de l’article] بِالُانث۪ىٰۖ
+Al-Baqara 178 [entre deux mots] مِنَ | اَخِيهِ
+Al-Baqara 178 [après tanwīn] وَأَدَآءٌ | اِلَيْهِ
+Al-Baqara 178 [après tanwīn] عَذَابٌ | اَلِيمٞۖ
+Al-Baqara 179 [lām de l’article] اِ۬لَالْبَٰبِ
+Al-Baqara 180 [lām de l’article] وَالَاقْرَبِينَ
+Al-Baqara 182 [entre deux mots] اَوِ | اِثْماٗ
+Al-Baqara 182 [après tanwīn] جَنَفاً | اَوِ
+Al-Baqara 184 [entre deux mots] مِّنَ | اَيَّامٍ
+Al-Baqara 184 [après tanwīn] مَّرِيضاً | اَوْ
+Al-Baqara 184 [après tanwīn] اَيَّامٍ | ا۟خَرَۖ
+Al-Baqara 185 [entre deux mots] مِّنَ | اَيَّامٍ
+Al-Baqara 185 [après tanwīn] مَرِيضاً | اَوْ
+Al-Baqara 185 [après tanwīn] اَيَّامٍ | ا۟خَرَۖ
+Al-Baqara 186 [après tanwīn] قَرِيبٌۖ | ا۟جِيبُ
+Al-Baqara 187 [lām de l’article] فَالَٰنَ
+Al-Baqara 187 [lām de l’article] اُ۬لَابْيَضُ
+Al-Baqara 187 [lām de l’article] اِ۬لَاسْوَدِ
+Al-Baqara 188 [lām de l’article] بِالِاثْمِ
+Al-Baqara 188 [entre deux mots] مِّنَ | اَمْوَٰلِ
+Al-Baqara 189 [lām de l’article] اِ۬لَاهِلَّةِۖ
+Al-Baqara 189 [entre deux mots] مِنَ | اَبْوَٰبِهَاۖ
+Al-Baqara 196 [entre deux mots] فَإِنُ | ا۟حْصِرْتُمْ
+Al-Baqara 196 [entre deux mots] يَكُنَ | اَهْلُهُۥ
+Al-Baqara 196 [après tanwīn] مَّرِيضاً | اَوْ
+Al-Baqara 196 [après tanwīn] صِيَامٍ | اَوْ
+Al-Baqara 196 [après tanwīn] صَدَقَةٍ | اَوْ
+Al-Baqara 196 [après tanwīn] وَسَبْعَةٍ | اِذَا
+Al-Baqara 197 [lām de l’article] اِ۬لَالْبَٰبِۖ
+Al-Baqara 198 [après tanwīn] جُنَاحٌ | اَن
+Al-Baqara 200 [lām de l’article] اِ۬لَاخِرَةِ
+Al-Baqara 200 [entre deux mots] أَوَ | اَشَدَّ
+Al-Baqara 201 [lām de l’article] اِ۬لَاخِرَةِ
+Al-Baqara 205 [lām de l’article] اِ۬لَارْضِ
+Al-Baqara 206 [lām de l’article] بِالِاثْمِ
+Al-Baqara 210 [lām de l’article] اَ۬لَامْرُۖ
+Al-Baqara 210 [lām de l’article] اُ۬لُامُورُۖ
+Al-Baqara 211 [entre deux mots] كَمَ | اٰتَيْنَٰهُم
+Al-Baqara 211 [entre deux mots] مِّنَ | اٰيَةِۢ
+Al-Baqara 213 -> 214 [entre deux versets (liaison seulement)] مُّسْتَقِيمٍۖ | اَمْ
+Al-Baqara 215 [lām de l’article] وَالَاقْرَبِينَ
+Al-Baqara 217 [lām de l’article] وَالَاخِرَةِۖ
+Al-Baqara 217 [entre deux mots] حَبِطَتَ | اَعْمَٰلُهُمْ
+Al-Baqara 219 [lām de l’article] اُ۬لَايَٰتِ
+Al-Baqara 220 [lām de l’article] وَالَاخِرَةِۖ
+Al-Baqara 220 [entre deux mots] قُلِ | اِصْلَٰحٞ
+Al-Baqara 221 [entre deux mots] وَلَوَ | اَعْجَبَتْكُمْۖ
+Al-Baqara 221 [entre deux mots] وَلَوَ | اَعْجَبَكُمُۥٓۖ
+Al-Baqara 228 [lām de l’article] اِ۬لَاخِرِۖ
+Al-Baqara 228 [entre deux mots] إِنَ | اَرَادُوٓاْ
+Al-Baqara 229 [après tanwīn] بِمَعْرُوفٍ | اَوْ
+Al-Baqara 229 [après tanwīn] شَئْاً | اِلَّآ
+Al-Baqara 231 [après tanwīn] بِمَعْرُوفٍ | اَوْ
+Al-Baqara 232 [lām de l’article] اِ۬لَاخِرِۖ
+Al-Baqara 233 [entre deux mots] لِمَنَ | اَرَادَ
+Al-Baqara 233 [entre deux mots] فَإِنَ | اَرَادَا
+Al-Baqara 233 [entre deux mots] وَإِنَ | اَرَدتُّمُۥٓ
+Al-Baqara 233 [après tanwīn] نَفْسٌ | اِلَّا
+Al-Baqara 235 [entre deux mots] اَ۬وَ | اَكْنَنتُمْ
+Al-Baqara 235 [après tanwīn] سِرّاًۖ | اِلَّآ
+Al-Baqara 239 [après tanwīn] فَرِجَالاً | اَوْ
+Al-Baqara 240 [après tanwīn] مَّتَٰعاً | اِلَى
+Al-Baqara 246 [entre deux mots] وَقَدُ | ا۟خْرِجْنَا
+Al-Baqara 246 [entre deux mots] تَوَلَّوِاْ | اِلَّا
+Al-Baqara 250 [entre deux mots] وَثَبِّتَ | اَقْدَامَنَا
+Al-Baqara 251 [lām de l’article] اِ۬لَارْضُۖ
+Al-Baqara 253 [entre deux mots] مَّنَ | اٰمَنَ
+Al-Baqara 255 [lām de l’article] اِ۬لَارْضِۖ
+Al-Baqara 255 [lām de l’article] وَالَارْضَۖ
+Al-Baqara 258 [entre deux mots] أَنَ | اٰت۪يٰهُ
+Al-Baqara 259 [entre deux mots] فَانظُرِ | اِلَىٰ
+Al-Baqara 259 [entre deux mots] وَانظُرِ | اِلَىٰ
+Al-Baqara 259 [entre deux mots] وَانظُرِ | اِلَى
+Al-Baqara 259 [après tanwīn] يَوْماً | اَوْ
+Al-Baqara 260 [entre deux mots] فَخُذَ | اَرْبَعَةٗ
+Al-Baqara 260 [entre deux mots] وَاعْلَمَ | اَنَّ
+Al-Baqara 261 [après tanwīn] حَبَّةٍ | اَنۢبَتَتْ
+Al-Baqara 264 [lām de l’article] وَالَاذ۪ىٰ
+Al-Baqara 264 [lām de l’article] اِ۬لَاخِرِۖ
+Al-Baqara 265 [entre deux mots] مِّنَ | اَنفُسِهِمْ
+Al-Baqara 265 [entre deux mots] فَـَٔاتَتُ | ا۟كْلَهَا
+Al-Baqara 265 [après tanwīn] بِرُبْوَةٍ | اَصَابَهَا
+Al-Baqara 265 -> 266 [entre deux versets (liaison seulement)] بَصِيرٌۖ | اَيَوَدُّ
+Al-Baqara 266 [lām de l’article] اَ۬لَانْهَٰرُ
+Al-Baqara 266 [lām de l’article] اُ۬لَايَٰتِ
+Al-Baqara 267 [lām de l’article] اَ۬لَارْضِۖ
+Al-Baqara 269 [lām de l’article] اُ۬لَالْبَٰبِۖ
+Al-Baqara 269 [entre deux mots] فَقَدُ | ا۟وتِيَ
+Al-Baqara 270 [entre deux mots] مِنَ | اَنص۪ارٍۖ
+Al-Baqara 270 [après tanwīn] نَّفَقَةٍ | اَوْ
+Al-Baqara 270 -> 271 [entre deux versets (liaison seulement)] اَنص۪ارٍۖ | اِن
+Al-Baqara 273 [lām de l’article] اِ۬لَارْضِ
+Al-Baqara 276 [après tanwīn] كَفّ۪ارٍ | اَثِيمٍۖ
+Al-Baqara 276 -> 277 [entre deux versets (liaison seulement)] اَثِيمٍۖ | اِنَّ
+Al-Baqara 280 [après tanwīn] فَنَظِرَةٌ | اِلَىٰ
+Al-Baqara 282 [lām de l’article] اَ۬لُاخْر۪ىٰۖ
+Al-Baqara 282 [après tanwīn] بِدَيْنٍ | اِلَىٰٓ
+Al-Baqara 282 [après tanwīn] كَاتِبٌ | اَنْ
+Al-Baqara 282 [après tanwīn] سَفِيهاً | اَوْ
+Al-Baqara 282 [après tanwīn] ضَعِيفاً | اَوْ
+Al-Baqara 282 [après tanwīn] صَغِيراً | اَوْ
+Al-Baqara 282 [après tanwīn] كَبِيراً | اِلَىٰٓ
+Al-Baqara 282 [après tanwīn] جُنَاحٌ | اَلَّا
+Al-Baqara 283 [entre deux mots] فَإِنَ | اَمِنَ
+Al-Baqara 284 [lām de l’article] اِ۬لَارْضِۖ
+Al-Baqara 284 -> 285 [entre deux versets (liaison seulement)] قَدِيرٌۖ | اٰمَنَ
+Al-Baqara 285 [après tanwīn] كُلٌّ | اٰمَنَ
+Al-Baqara 286 [entre deux mots] أَوَ | اَخْطَأْنَاۖ
+Al-Baqara 286 [après tanwīn] نَفْساً | اِلَّا

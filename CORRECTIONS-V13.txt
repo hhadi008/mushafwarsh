@@ -1,0 +1,65 @@
+VERSION 13 — CORRECTIONS VÉRIFIÉES
+
+1. IQLAB
+Les 30 occurrences ci-dessous reçoivent désormais une carte d’iqlab et la couleur ghunna. Les 32 cibles déjà présentes sont conservées, soit 62 au total. La reconnaissance requiert une ba après la marque ; elle n’applique pas une règle sur la seule présence du signe.
+Référence : المغني المفيد, page imprimée 97 / page PDF 98 ; résumé fourni, page PDF 18.
+Numéros : numérotation de l’application.
+
+- Al-Baqara 10 : اَلِيمُۢ بِمَا
+- Al-Baqara 18 : صُمُّۢ بُكْمٌ
+- Al-Baqara 19 : مُحِيطُۢ بِالْكٰ۪فِرِينَۖ
+- Al-Baqara 41 : كَافِرِۢ بِهِۦۖ
+- Al-Baqara 68 : عَوَانُۢ بَيْنَ
+- Al-Baqara 87 : رَسُولُۢ بِمَا
+- Al-Baqara 88 : غُلْفُۢۖ بَل
+- Al-Baqara 95 : أَبَداَۢ بِمَا
+- Al-Baqara 95 : عَلِيمُۢ بِالظَّٰلِمِينَۖ
+- Al-Baqara 96 : بَصِيرُۢ بِمَا
+- Al-Baqara 99 : ءَايَٰتِۢ بَيِّنَٰتٖۖ
+- Al-Baqara 154 : أَمْوَٰتُۢۖ بَلَ
+- Al-Baqara 171 : صُمُّۢ بُكْمٌ
+- Al-Baqara 176 : شِقَاقِۢ بَعِيدٖۖ
+- Al-Baqara 178 : فَاتِّبَاعُۢ بِالْمَعْرُوفِ
+- Al-Baqara 207 : رَءُوفُۢ بِالْعِبَادِۖ
+- Al-Baqara 211 : اٰيَةِۢ بَيِّنَةٖۖ
+- Al-Baqara 213 : بَغْياَۢ بَيْنَهُمْۖ
+- Al-Baqara 217 : وَكُفْرُۢ بِهِۦ
+- Al-Baqara 229 : فَإِمْسَاكُۢ بِمَعْرُوفٍ
+- Al-Baqara 229 : تَسْرِيحُۢ بِإِحْسَٰنٖۖ
+- Al-Baqara 233 : وَٰلِدَةُۢ بِوَلَدِهَا
+- Al-Baqara 236 : مَتَٰعاَۢ بِالْمَعْرُوفِۖ
+- Al-Baqara 241 : مَتَٰعُۢ بِالْمَعْرُوفِۖ
+- Al-Baqara 246 : عَلِيمُۢ بِالظَّٰلِمِينَۖ
+- Al-Baqara 249 : غَرْفَةَۢ بِيَدِهِۦۖ
+- Al-Baqara 249 : كَثِيرَةَۢ بِإِذْنِ
+- Al-Baqara 265 : جَنَّةِۢ بِرُبْوَةٍ
+- Al-Baqara 282 : كَاتِبُۢ بِالْعَدْلِۖ
+- Al-Baqara 282 : فُسُوقُۢ بِكُمْۖ
+
+2. AL-FATIHA
+- Les madd naturels internes restent visibles en mode arrêt.
+- Les cibles finales des madd naturels sont séparées et restent réservées au mode liaison ; les madd arid restent réservés au mode arrêt.
+- La cible du madd naturel final de نستعين est renseignée en mode liaison.
+- L’izhar halqi d’أنعمت et son izhar shafawi interne restent visibles dans les deux modes.
+- L’izhar de la mim d’عليهم devant غير au verset suivant reste réservé à la liaison, avec une carte distincte.
+- L’izhar interne d’عليهم devant ولا au dernier verset reste visible dans les deux modes.
+Références de principe : livre, pages imprimées 137–138 / PDF 138–139 ; résumé, page PDF 18.
+
+3. AFFICHAGE
+La fenêtre de tajwid défile si nécessaire afin de garder le texte agrandi entier et les cartes accessibles. La taille et le tracé des signes sont conservés.
+
+4. VÉRIFICATION
+Commandes à lancer dans le dossier du projet avec Node.js :
+node scripts/check_tajwid.cjs
+node scripts/regression.cjs
+Résultats : 30 cas historiques réparés, 62 cibles d’iqlab devant ba, 11 305 ancres d’Al-Baqara présentes, correspondance des cartes et cibles d’Al-Fatiha, filtres et couleurs vérifiés.
+La comparaison avec la version 12 confirme que les autres règles d’Al-Baqara sont identiques.
+Vérification visuelle de la carte, de l’explication et de la flèche d’iqlab (Al-Baqara 18), et de l’izhar d’أنعمت en mode arrêt (Al-Fatiha 6).
+
+5. REPRODUCTION DES ANNOTATIONS
+Avec Python :
+python scripts/build_baqara.py --annotations-only
+Cette commande régénère uniquement les annotations d’Al-Baqara, sans dépendances externes ni modification des tracés. La génération complète des tracés demande toujours fonttools et uharfbuzz.
+
+6. PÉRIMÈTRE
+Cette version corrige les deux défauts confirmés ; elle n’ajoute pas encore les familles naql, lin mahmuz et taqlil, ni le calcul général entre versets. Elle ne constitue pas une validation exhaustive des règles de Warsh. Le texte, les polices, l’audio et les tracés d’origine sont conservés.

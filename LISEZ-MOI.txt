@@ -1,0 +1,147 @@
+MUSHAF WARSH — LECTEUR INTERACTIF AL-FATIHA / AL-BAQARA
+
+LANCEMENT
+Décompressez toute l'archive en conservant les sous-dossiers.
+Dans ce dossier, lancez : python -m http.server 8000
+Puis ouvrez http://localhost:8000 dans votre navigateur.
+Un hébergement statique peut aussi servir ces fichiers.
+N'ouvrez pas index.html directement : l'application charge les données avec fetch.
+
+FONCTIONNEMENT
+Les deux sourates utilisent maintenant le même lecteur :
+- texte Warsh avec lettres colorées ;
+- affichage par page ou par verset ;
+- clic sur un verset pour ouvrir les cartes de tajwid et les flèches ;
+- clic sur une carte pour afficher son explication et repérer les mots concernés ;
+- modes arrêt sur les fins de versets et liaison entre versets ;
+- taille du texte réglable.
+
+Al-Baqara contient 286 versets interactifs. La navigation permet de passer
+entre les groupes de versets des pages 2 à 49 ou de rejoindre un numéro de
+verset. Les versets longs sont découpés en groupes de mots dans la fenêtre
+d'annotation pour garder les cartes et les flèches lisibles. Ces groupes
+ne définissent pas de nouveaux points d'arrêt. La lecture principale montre
+toujours les versets entiers.
+La répartition des pages suit le numéro de début des versets dans la source :
+un verset qui déborde la page imprimée est affiché en entier.
+La sauvegarde conserve le verset dans le même navigateur.
+La récitation originale d'Al-Fatiha reste disponible.
+
+TEXTE ET TRACÉS
+Source : Warsh v10, même source et même police que la version initiale.
+https://github.com/ibnhazm/KFGQPC
+Les mots sont conservés sans OCR ni normalisation du texte affiché.
+Les contours vectoriels sont produits à partir de mots entiers, sans changer
+les liaisons, les diacritiques ou les espacements lorsque les couleurs changent.
+Les pages scannées ne constituent plus le lecteur de l'application.
+
+NUMÉROTATION
+Le mushaf fourni emploie 286 repères pour Al-Baqara. La source numérique
+emploie le compte médinois final de 285 versets. Les différences concernent
+le repère après ALM, les versets 200/201 et le découpage de l'ayat al-Kursi.
+L'application conserve les 286 repères du mushaf fourni, sans modifier
+la suite des mots Warsh. Les identifiants de la source sont conservés dans
+le champ source_ayahs. Les numéros originaux ne sont pas incorporés aux mots.
+
+ANNOTATIONS ET SOURCES
+Comme pour Al-Fatiha, les cartes présentent des règles sélectionnées ;
+elles ne constituent pas une liste exhaustive des variantes et des
+combinaisons de lecture de Warsh Al-Azraq.
+Les cartes et les couleurs d'Al-Baqara sont compilées depuis les données
+vocalisées, avec traitement de cas particuliers. Elles ne doivent pas être
+présentées comme une validation intégrale effectuée par un spécialiste.
+Les synthèses pédagogiques sont originales ; elles ne sont pas des citations
+littérales ni un contenu officiellement approuvé par Ayman Suwayd.
+
+Références pour les points d'articulation et les caractéristiques des lettres :
+https://faculty.ksu.edu.sa/sites/default/files/ltjwyd_lmswr_4.pdf
+Planches attribuées à Ayman Rushdi Suwayd, proposées par l'université du roi Saoud.
+Cours officiels : https://linktr.ee/dr.aymanswaid
+
+Références complémentaires pour Warsh Al-Azraq :
+https://dr-nadyelkot.com/book7_page/أصول-رواية-ورش-عن-نافع/المد-المتصل/
+https://dr-nadyelkot.com/book7_page/أصول-رواية-ورش-عن-نافع/المد-المنفصل/
+https://dr-nadyelkot.com/book7_page/أصول-رواية-ورش-عن-نافع/ميم-الجمع/
+https://dr-nadyelkot.com/book7_page/أصول-رواية-ورش-عن-نافع/المد-البدل/
+https://dr-nadyelkot.com/book7_page/باب-اللامات/
+https://gcp.islamweb.net/ar/library/content/245/30/باب-مذاهبهم-في-الراءات
+https://gcp.islamweb.net/ar/library/content/245/27/باب-أحكام-النون-الساكنة-والتنوين
+Les explications originales d'Al-Fatiha et leurs références sont conservées.
+
+VÉRIFICATIONS
+Vérification de la conservation de tous les mots source et de la présence
+d'une ancre de lettre pour chaque cible de règle.
+Exécution des fonctions dans un environnement DOM : 286 versets, 48 pages,
+groupes de mots des versets longs, explications, navigation, sauvegarde,
+reprise, saisie arabe, changements de mode, couleurs et Al-Fatiha.
+Les tracés vectoriels ont été rendus séparément et inspectés.
+Le contrôle de mise en page dans un navigateur réel reste à effectuer :
+le navigateur disponible n'a pas pu accéder au serveur local.
+
+POUR RÉGÉNÉRER LES TRACÉS ET ANNOTATIONS (FACULTATIF)
+Installer fonttools, uharfbuzz et brotli dans l'environnement Python.
+Exécuter : python scripts/build_baqara.py
+La police TTF source est incluse dans fonts/warsh-source.ttf.
+La police d'interface Noto Naskh Arabic est fournie avec sa licence OFL.
+
+VERSION 11 — AMÉLIORATIONS DU LECTEUR
+
+- Sauvegarde : chiffres occidentaux, arabes et persans reconnus de façon
+  identique. Une saisie invalide affiche une erreur sans remplacer le signet.
+- Le signet unique peut désormais concerner Al-Fatiha ou Al-Baqara ; la
+  confirmation indique la sourate et le verset. Le signet précédent reste
+  compatible. Enregistrer un nouveau signet remplace le précédent.
+- Taille du texte, couleurs, mode arrêt/liaison et affichage page/verset
+  conservés dans ce navigateur lorsque le stockage local est disponible.
+- Les flèches apparaissent uniquement après sélection d'une carte ; changer
+  de groupe ou de mode remet la sélection à zéro.
+- Un menu permet de rejoindre directement un groupe de mots d'un verset long.
+- Le cache mémoire conserve au maximum quatre pages de tracés d'Al-Baqara.
+  Une page évincée peut être rechargée ; le cache HTTP reste géré par le navigateur.
+- Les limites du mode liaison et de la mise en page sont indiquées dans le lecteur.
+
+VÉRIFICATIONS DE CETTE VERSION
+node scripts/regression.cjs
+Ce script utilise Node.js sans dépendance externe et un DOM minimal :
+sauvegarde dans trois écritures numériques, refus des entrées invalides,
+verset 282, restauration des préférences, signet Al-Fatiha, cache limité,
+stockage absent ou corrompu. Ce test ne mesure pas la mise en page.
+Vérifications complémentaires dans un navigateur de bureau : sauvegarde de
+« ٤ », ouverture des cartes sans flèches, sélection d'une seule règle,
+affichage de la note du mode liaison et préférences après rechargement.
+Les mots, polices, tracés et annotations d'origine sont conservés à l'identique.
+Le test sur téléphone réel et la validation pédagogique par un spécialiste
+restent à réaliser. Aucun audio ni aucune sourate supplémentaire n'est ajouté.
+
+VERSION 12 — LISIBILITÉ DE LA DAMMA ET DES VOYELLES
+
+- Taille initiale du Coran : 40 px au lieu de 32 px.
+- Les cartes de tajwid utilisent la même taille que le lecteur, y compris sur
+  petit écran. Les boutons A− / A+ sont aussi accessibles dans la fenêtre.
+- Plage de réglage : de 32 à 64 px. Le réglage est conservé dans le navigateur.
+- Les anciens réglages sont agrandis une seule fois de 8 px, avec un minimum
+  de 40 px ; les autres préférences et le signet sont conservés.
+- Le nombre de mots par groupe s'adapte à la taille choisie. Le zoom conserve
+  le mot de départ du groupe dans la mesure permise par ce découpage.
+- La zone du verset peut défiler lorsque l'espace est insuffisant.
+- Aucun signe n'est redessiné : les lettres, voyelles, positions et proportions
+  sont agrandies ensemble depuis les tracés d'origine.
+
+Les tests de régression couvrent aussi la migration sans agrandissement répété,
+les limites de zoom, les commandes de la fenêtre et le maintien du contexte.
+Le rendu et les boutons de zoom ont été vérifiés dans un navigateur de bureau.
+
+
+VERSION 13
+Consulter CORRECTIONS-V13.txt pour les corrections, les exemples et les commandes de vérification.
+
+VERSION 14 — LISIBILITÉ DE LA DAMMA
+Consulter CORRECTIONS-V14.txt. Le réglage « وضوح الضمة », activé par défaut,
+agrandit la damma sans agrandir les lettres. Il est mémorisé et réversible.
+Après une régénération complète des tracés, lancer node scripts/build_damma.cjs.
+
+
+VERSION 15 — NAQL
+Consulter CORRECTIONS-V15.txt et NAQL-V15-CAS.txt pour le périmètre et les exemples.
+
+VERSION 16 : ajout de 15 cartes de مد اللين المهموز ; voir CORRECTIONS-V16.txt.
