@@ -1,4 +1,4 @@
-MUSHAF WARSH — LECTEUR INTERACTIF AL-FATIHA / AL-BAQARA
+MUSHAF WARSH — LECTEUR INTERACTIF DES 114 SOURATES
 
 LANCEMENT
 Décompressez toute l'archive en conservant les sous-dossiers.
@@ -8,7 +8,7 @@ Un hébergement statique peut aussi servir ces fichiers.
 N'ouvrez pas index.html directement : l'application charge les données avec fetch.
 
 FONCTIONNEMENT
-Les deux sourates utilisent maintenant le même lecteur :
+Les 114 sourates utilisent le même lecteur :
 - texte Warsh avec lettres colorées ;
 - affichage par page ou par verset ;
 - clic sur un verset pour ouvrir les cartes de tajwid et les flèches ;
@@ -16,8 +16,8 @@ Les deux sourates utilisent maintenant le même lecteur :
 - modes arrêt sur les fins de versets et liaison entre versets ;
 - taille du texte réglable.
 
-Al-Baqara contient 286 versets interactifs. La navigation permet de passer
-entre les groupes de versets des pages 2 à 49 ou de rejoindre un numéro de
+La liste des sourates et les boutons « السابقة / التالية » ouvrent une sourate ;
+la navigation permet ensuite de changer de page ou de rejoindre un numéro de
 verset. Les versets longs sont découpés en groupes de mots dans la fenêtre
 d'annotation pour garder les cartes et les flèches lisibles. Ces groupes
 ne définissent pas de nouveaux points d'arrêt. La lecture principale montre
@@ -40,14 +40,14 @@ Le mushaf fourni emploie 286 repères pour Al-Baqara. La source numérique
 emploie le compte médinois final de 285 versets. Les différences concernent
 le repère après ALM, les versets 200/201 et le découpage de l'ayat al-Kursi.
 L'application conserve les 286 repères du mushaf fourni, sans modifier
-la suite des mots Warsh. Les identifiants de la source sont conservés dans
-le champ source_ayahs. Les numéros originaux ne sont pas incorporés aux mots.
+la suite des mots Warsh. Les autres sourates suivent le compte de
+la source. Les numéros originaux ne sont pas incorporés aux mots.
 
 ANNOTATIONS ET SOURCES
 Comme pour Al-Fatiha, les cartes présentent des règles sélectionnées ;
 elles ne constituent pas une liste exhaustive des variantes et des
 combinaisons de lecture de Warsh Al-Azraq.
-Les cartes et les couleurs d'Al-Baqara sont compilées depuis les données
+Les cartes et les couleurs des sourates 2 à 114 sont compilées depuis les données
 vocalisées, avec traitement de cas particuliers. Elles ne doivent pas être
 présentées comme une validation intégrale effectuée par un spécialiste.
 Les synthèses pédagogiques sont originales ; elles ne sont pas des citations
@@ -79,8 +79,8 @@ Le contrôle de mise en page dans un navigateur réel reste à effectuer :
 le navigateur disponible n'a pas pu accéder au serveur local.
 
 POUR RÉGÉNÉRER LES TRACÉS ET ANNOTATIONS (FACULTATIF)
-Installer fonttools, uharfbuzz et brotli dans l'environnement Python.
-Exécuter : python scripts/build_baqara.py
+Installer fonttools et uharfbuzz dans l'environnement Python.
+Exécuter : python scripts/build_surahs.py puis node scripts/build_damma.cjs
 La police TTF source est incluse dans fonts/warsh-source.ttf.
 La police d'interface Noto Naskh Arabic est fournie avec sa licence OFL.
 
@@ -147,3 +147,5 @@ Consulter CORRECTIONS-V15.txt et NAQL-V15-CAS.txt pour le périmètre et les exe
 VERSION 16 : ajout de 15 cartes de مد اللين المهموز ; voir CORRECTIONS-V16.txt.
 
 VERSION 17 : tajwid corrigé et complété selon le livre de référence ; voir CORRECTIONS-V17.txt.
+
+VERSION 18 : les 114 sourates ; voir CORRECTIONS-V18.txt.

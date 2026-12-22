@@ -30,8 +30,8 @@ async function boot(storage=new Map(),blocked=false) {
   for(const match of fs.readFileSync(path.join(root,'index.html'),'utf8').matchAll(/id="([^"]+)"/g))elements.set(match[1],new Element());
   const document={getElementById:id=>{assert(elements.has(id),`Missing HTML element: ${id}`);return elements.get(id);},createElement:()=>new Element(),createElementNS:()=>new Element(),createDocumentFragment:()=>new Element(),createTextNode:text=>text,querySelectorAll:()=>[],body:new Element(),documentElement:new Element()};
   const context=vm.createContext({document,console,Intl,setTimeout,clearTimeout,window:{innerWidth:400,addEventListener(){}},requestAnimationFrame(){},localStorage:{getItem:k=>{if(blocked)throw Error('storage blocked');return storage.get(k)||null;},setItem:(k,v)=>{if(blocked)throw Error('storage blocked');storage.set(k,v);}},fetch:async file=>({ok:true,json:async()=>JSON.parse(fs.readFileSync(path.join(root,file.split('?')[0]),'utf8'))})});
-  vm.runInContext(fs.readFileSync(path.join(root,'word-glyphs.js'),'utf8'),context);
-  const source=fs.readFileSync(path.join(root,'app.js'),'utf8').replace(/\}\)\(\);\s*$/,'globalThis.audit={state,getPageGlyphs,pageCache,selectSurah,renderRules,setReading,setView,resizeFont,drawArrows,applies,letterPaint,appendGlyph,selectRule};})();');
+  for(const file of ['data/surahs.js','word-glyphs.js'])vm.runInContext(fs.readFileSync(path.join(root,file),'utf8'),context);
+  const source=fs.readFileSync(path.join(root,'app.js'),'utf8').replace(/\}\)\(\);\s*$/,'globalThis.audit={state,getData,dataCache,turnPage,selectSurah,renderRules,setReading,setView,resizeFont,drawArrows,applies,letterPaint,appendGlyph,selectRule};})();');
   vm.runInContext(source,context);
   await settle();
   return {api:context.audit,e:id=>document.getElementById(id),storage};
@@ -39,13 +39,15 @@ async function boot(storage=new Map(),blocked=false) {
 (async()=>{
   const t=await boot();
   assert.equal(t.api.state.verses.length,286);
-  const page2=JSON.parse(fs.readFileSync(path.join(root,'data/glyphs/baqara-002.json'),'utf8'));
-  const compound=page2.verses[4].find(w=>w.text==='أُنزِلَ').paths.find(p=>p.damma?.length);
+  const {verses,glyphs}=await t.api.getData(2);
+  const compound=glyphs.word(verses[3],verses[3].words.indexOf('أُنزِلَ')).paths.find(p=>p.damma?.length);
   assert(compound,'Compound alif/hamza/damma must be indexed');
   const svg=new Element();t.api.appendGlyph(svg,compound,'ghunna');
   const enhanced=svg.children.filter(n=>n.attributes['data-damma']==='enhanced');
   assert.equal(enhanced.length,1);assert.equal(enhanced[0].attributes.stroke,'#28733c');
   assert.match(enhanced[0].attributes.transform,/scale\(1\.6\)/);
+  const place=`translate(${compound.x} ${compound.y})`;
+  assert(enhanced[0].attributes.transform.startsWith(place),'The enlarged damma stays on its letter');
   const inkSvg=new Element();t.api.appendGlyph(inkSvg,compound,'');
   assert.equal(inkSvg.children.find(n=>n.attributes['data-damma']==='enhanced').attributes.stroke,'var(--ink)');
   const parts=compound.d.split(/(?=M)/).filter(Boolean);
@@ -54,14 +56,14 @@ async function boot(storage=new Map(),blocked=false) {
   assert.equal(t.e('dialog-clear-damma').checked,false);
   const originalSvg=new Element();t.api.appendGlyph(originalSvg,compound,'ghunna');
   assert.equal(originalSvg.children.length,1);assert.equal(originalSvg.children[0].attributes.d,compound.d);
-  assert.equal(originalSvg.children[0].attributes.transform,undefined);
+  assert.equal(originalSvg.children[0].attributes.transform,place);
   const clarityReload=await boot(t.storage);assert.equal(clarityReload.api.state.clearDamma,false);
   await t.e('dialog-clear-damma').onchange({target:{checked:true}});
   assert.equal(t.e('clear-damma').checked,true);
   assert.equal((await boot(t.storage)).api.state.clearDamma,true);
   // Select a transfer whose receiving nun is inside the verse.
   await t.api.selectSurah(2,62);
-  const transfer=t.api.state.rules[62].find(r=>r.kind==='naql'&&r.contexts.some(c=>c.type==='between'));
+  const transfer=t.api.state.rules[62].find(r=>r.kind==='naql-between');
   assert(transfer);const [receiver,letter]=transfer.targets[0];
   t.api.state.active=62;t.api.state.segment=Math.floor(receiver/3);t.e('tajwid-dialog').open=true;
   await t.api.renderRules();await t.api.selectRule(0);
@@ -69,7 +71,7 @@ async function boot(storage=new Map(),blocked=false) {
   assert.equal(t.e('rule-context').hidden,false);assert(t.e('rule-context').children.length>0);
   assert.equal(t.api.letterPaint(t.api.state.verses[61],receiver)[letter],'naql');
   // A boundary transfer is hidden at waqf and shown at wasl, with both verses.
-  const boundary=t.api.state.rules[106].find(r=>r.kind==='naql'&&r.when==='wasl');assert(boundary);
+  const boundary=t.api.state.rules[106].find(r=>r.kind==='naql-boundary');assert(boundary);
   assert.equal(t.api.applies(boundary),false);
   t.api.setReading('wasl');await settle();
   t.api.state.active=106;t.api.state.segment=Math.floor(boundary.targets[0][0]/3);
@@ -87,7 +89,7 @@ async function boot(storage=new Map(),blocked=false) {
   assert.equal(t.e('rule-context').hidden,false);
   assert.equal(t.e('rule-context').children.length,1);
   assert.equal(t.api.letterPaint(t.api.state.verses[19],23)[1],'lin');
-  const linRule=t.api.state.rules[20].find(r=>r.kind==='lin-mahmuz');
+  const linRule=t.api.state.rules[20].find(r=>r.kind.startsWith('lin-'));
   assert(t.api.applies(linRule));
   t.api.setReading('wasl');await settle();assert(t.api.applies(linRule));
   const linPath=new Element();t.api.appendGlyph(linPath,{d:'M0 0L1 1'},'lin');
@@ -153,11 +155,26 @@ async function boot(storage=new Map(),blocked=false) {
   assert(t.api.state.rules[6].filter(t.api.applies).some(r=>r.title==='الإظهار الحلقي'));
   const fatiha=await boot(t.storage);
   assert.equal(fatiha.api.state.surah,1);assert.equal(fatiha.api.state.active,7);
-  assert.equal(fatiha.e('baqara-navigation').hidden,false);
-  for(let page=2;page<=10;page++)await t.api.getPageGlyphs(2,page);
-  assert.equal(t.api.pageCache.size,4);
-  await t.api.getPageGlyphs(2,7);await t.api.getPageGlyphs(2,11);
-  assert(t.api.pageCache.has(7));assert(!t.api.pageCache.has(8));
+  assert.equal(fatiha.e('page-next').textContent,'السورة التالية');
+  // Every surah opens; the cache keeps the four most recent ones.
+  for(let n=2;n<=114;n++) {
+    await t.api.selectSurah(n);
+    assert.equal(t.api.state.surah,n);assert(t.api.state.verses.length>=3);
+    assert.equal(t.e('basmala').hidden,n===9);
+    assert.equal(t.e('verses').attributes['aria-busy'],'false',`Surah ${n} is not displayed`);
+  }
+  assert.equal(t.api.dataCache.size,4);assert.equal(t.e('next-surah').disabled,true);assert.equal(t.e('page-next').disabled,true);
+  t.e('previous-surah').onclick();await settle();await settle();assert.equal(t.api.state.surah,113);
+  await t.api.getData(111);assert(t.api.dataCache.has(111)&&t.api.dataCache.has(114)&&!t.api.dataCache.has(110));
+  // Turning the last page opens the next surah; turning back returns to the last page.
+  await t.api.selectSurah(2,286);t.api.turnPage(1);await settle();await settle();
+  assert.equal(t.api.state.surah,3);assert.equal(t.api.state.active,1);
+  t.api.turnPage(-1);await settle();await settle();
+  assert.equal(t.api.state.surah,2);assert.equal(t.api.state.page,49);
+  // A bookmark in a surah added in v18.
+  await t.api.selectSurah(19);t.e('verse-number').value='٩٨';t.e('save-position').onclick();
+  const maryam=await boot(t.storage);assert.equal(maryam.api.state.surah,19);assert.equal(maryam.api.state.active,98);
+  t.e('verse-number').value='100';t.e('save-position').onclick();assert.equal(t.e('verse-jump-error').hidden,false);
   const corrupt=await boot(new Map([['mushaf-warsh-preferences-v1','not json'],['mushaf-warsh-reading-v2','{}']]));
   assert.equal(corrupt.api.state.fontSize,40);assert.equal(corrupt.api.state.surah,2);
   const migrated=await boot(new Map([['mushaf-warsh-preferences-v1',JSON.stringify({fontSize:34})]]));

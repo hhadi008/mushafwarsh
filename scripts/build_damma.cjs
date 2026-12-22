@@ -1,5 +1,5 @@
 /* Index existing damma contours without rewriting any source outline.
-   Run after regenerating the glyph JSON. No dependencies beyond Node.js. */
+   Run after build_surahs.py. No dependencies beyond Node.js. */
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const root=path.resolve(__dirname,'..');
 function contourInfo(d) {
@@ -35,18 +35,27 @@ function indexWord(word) {
   }
   return count;
 }
+/* Shared outlines: index every contour; the words say where a damma is written. */
+function indexOutline(outline) {
+  delete outline.damma;
+  const marks=[];
+  outline.d.split(/(?=M)/).filter(Boolean).forEach((d,part)=>{
+    const info=contourInfo(d);
+    if(info&&shapes.has(info.key))marks.push({part,bounds:info.bounds});
+  });
+  if(marks.length)outline.damma=marks;
+  return marks.length;
+}
 function build() {
-  let baqara=0,fatiha=0;
-  for(const file of fs.readdirSync(path.join(root,'data/glyphs')).filter(f=>f.endsWith('.json'))) {
-    const target=path.join(root,'data/glyphs',file),data=JSON.parse(fs.readFileSync(target,'utf8'));
-    for(const words of Object.values(data.verses))for(const word of words)baqara+=indexWord(word);
-    fs.writeFileSync(target,JSON.stringify(data),'utf8');
-  }
+  let shared=0,fatiha=0;
+  const outlines=path.join(root,'data/outlines.json'),font=JSON.parse(fs.readFileSync(outlines,'utf8'));
+  for(const outline of font.outlines)shared+=indexOutline(outline);
+  fs.writeFileSync(outlines,JSON.stringify(font),'utf8');
   const target=path.join(root,'word-glyphs.js');
   const data=vm.runInNewContext(fs.readFileSync(target,'utf8')+';WORD_GLYPHS;');
   for(const words of data.verses)for(const word of words)fatiha+=indexWord(word);
   fs.writeFileSync(target,'const WORD_GLYPHS='+JSON.stringify(data)+';\n','utf8');
-  console.log(`Indexed ${baqara} Baqara and ${fatiha} Fatiha damma contours. Original d paths are unchanged.`);
+  console.log(`Indexed ${shared} shared and ${fatiha} Fatiha damma contours. Original d paths are unchanged.`);
 }
 if(require.main===module)build();
-module.exports={contourInfo,indexWord};
+module.exports={contourInfo,indexWord,indexOutline};

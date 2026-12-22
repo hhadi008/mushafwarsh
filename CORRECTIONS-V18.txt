@@ -1,0 +1,56 @@
+VERSION 18 — LES 114 SOURATES
+
+AJOUT
+Les 112 sourates restantes, d'Āl ʿImrān à An-Nās, avec le même lecteur : lettres
+colorées, cartes de tajwid, flèches, modes arrêt et liaison, signet. Une liste
+déroulante et deux boutons donnent accès aux 114 sourates ; après la dernière
+page d'une sourate, le bouton passe à la suivante. Pas de basmala à At-Tawba.
+Texte : KFGQPC Warsh v10, comme avant. Numérotation : compte médinois final de
+la source, sauf Al-Baqara qui garde ses 286 versets.
+
+RÈGLES NOUVELLES (pages imprimées du livre المغني المفيد)
+- Lettres d'ouverture de 29 sourates (p. 96-101, 149-152, 183-191).
+- Deux hamzas dans un mot ou entre deux mots, tous les cas (p. 159-166).
+- آلذكرين، آلله، آلان ; أرأيت ; اللائي (p. 141-151, 156).
+- ياءات الزوائد : 47, le nombre donné par le livre (p. 202-203).
+- Rāʾ à deux lectures et rāʾ à l'arrêt (p. 117-119).
+- إدغام ناقص، إدغام كبير (p. 177-179) ; هاء السكت (p. 157-159, 178).
+- مد العوض (p. 138) ; مد اللين à l'arrêt (p. 148) ; imāla de طه (p. 183-191).
+
+CORRECTIONS DANS AL-BAQARA (présentes dans la version 17)
+- 14 fois والله ou فالله : le lām du Nom est emphatique après la fatḥa ; il
+  était indiqué léger.
+- شيئا (7 fois) : carte du madd līn mahmūz manquante.
+- إسراءيل (6 fois) : pas de madd badal, c'est une exception.
+- Lām de للـ sans carte ; idghām de عصوا وّ et اهتدوا وّ manquant.
+- Badal placé sur la mauvaise lettre dans بالايمن (v. 108) et ajouté à tort sur
+  الاخرى (v. 282).
+- Alif caché du Nom d'Allah : madd naturel ajouté ; alif muet après naql en gris.
+
+DIFFÉRENCES ENTRE LA SOURCE NUMÉRIQUE ET LE LIVRE
+- ماليه هلك (69:28) : la source marque l'idghām ; le livre préfère l'iẓhār avec sakt.
+- سيء، سيئت : ishmām d'après la source, pas trouvé dans les pages lues du livre.
+- هأنتم : pas de passage dédié dans les pages lues du livre.
+- 6:70 منها أولئك : signe du madd oublié par la source ; 43:58 جدلا بل : signe du
+  qalb oublié. Les cartes appliquent la règle.
+
+NON TRAITÉ
+Arrêt au milieu d'un verset, liaison entre deux sourates, chapitre de ياء الإضافة.
+Le contrôle est automatique. Une relecture par un maître reste nécessaire.
+
+FICHIERS
+Un seul format pour les sourates 2 à 114 (13 Mo au lieu de 42 Mo pour la seule
+Al-Baqara) : data/surahs/NNN.json, data/outlines.json, data/cards.json et
+data/surahs.js. Ils sont produits par scripts/build_surahs.py ; ne pas les
+modifier à la main. Les règles sont dans scripts/tajwid.py (lecture des mots :
+lafz.py ; lettres d'ouverture : muqattaat.py ; textes des cartes : cards.py).
+Anciens scripts et données d'Al-Baqara retirés ; ils restent dans l'historique.
+
+RECOMPILER ET VÉRIFIER
+pip install fonttools uharfbuzz
+python3 scripts/build_surahs.py          (--cards-only : cartes seules)
+node scripts/build_damma.cjs             (après une compilation complète)
+python3 scripts/test_tajwid.py
+node scripts/check_tajwid.cjs
+node scripts/check_damma.cjs
+node scripts/regression.cjs

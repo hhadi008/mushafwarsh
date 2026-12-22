@@ -37,9 +37,10 @@ body{font-size:22px;line-height:1.45}.brand strong{font-size:28px}.brand small{f
 
 /* Both surahs share the same reader and letter-annotation diagram. */
 [hidden]{display:none!important}
-.surah-tabs{display:flex;justify-content:center;gap:8px;margin:0 0 26px}
-.surah-tabs button,.reader-navigation button,.reader-pagination button,.reader-retry{font:inherit;border:1px solid #ced8c9;background:#fffef9;border-radius:9px;padding:8px 14px;min-height:44px;font-size:20px}
-.surah-tabs button[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
+.surah-picker{display:flex;justify-content:center;align-items:center;gap:8px;margin:0 0 26px}.surah-picker label{display:flex;align-items:center;gap:8px;font-size:20px;color:var(--muted);min-width:0}
+#surah-select{font:inherit;font-size:22px;min-height:44px;min-width:0;max-width:100%;padding:6px 12px;border:1px solid var(--green);border-radius:9px;background:var(--green);color:#fff}#surah-select option{background:#fffef9;color:#173c35}
+.surah-picker button,.reader-navigation button,.reader-pagination button,.reader-retry{font:inherit;border:1px solid #ced8c9;background:#fffef9;border-radius:9px;padding:8px 14px;min-height:44px;font-size:20px}
+@media(max-width:520px){.surah-picker label>span{display:none}}
 .reader-navigation{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 18px}
 #verse-jump{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 #verse-number{width:65px;border:1px solid #ced8c9;border-radius:8px;padding:7px;text-align:center;direction:ltr;background:#fff;color:var(--ink);font-size:21px}
