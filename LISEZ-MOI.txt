@@ -145,3 +145,5 @@ VERSION 15 — NAQL
 Consulter CORRECTIONS-V15.txt et NAQL-V15-CAS.txt pour le périmètre et les exemples.
 
 VERSION 16 : ajout de 15 cartes de مد اللين المهموز ; voir CORRECTIONS-V16.txt.
+
+VERSION 17 : tajwid corrigé et complété selon le livre de référence ; voir CORRECTIONS-V17.txt.

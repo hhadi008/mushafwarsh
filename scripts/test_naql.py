@@ -57,7 +57,7 @@ class NaqlTests(unittest.TestCase):
     def test_delivered_corpus_and_existing_rules(self):
         verses = json.loads((ROOT/'data/baqara.json').read_text(encoding='utf8'))
         annotations = json.loads((ROOT/'data/baqara-annotations.json').read_text(encoding='utf8'))
-        baseline = json.loads((ROOT/'scripts/fixtures/naql-baseline-v14.json').read_text(encoding='utf8'))
+        baseline = json.loads((ROOT/'scripts/fixtures/naql-baseline-v17.json').read_text(encoding='utf8'))
         counts = {}
         for i, (v, row) in enumerate(zip(verses, annotations)):
             naql = [r for r in row['rules'] if r['kind'] == 'naql']

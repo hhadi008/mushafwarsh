@@ -22,9 +22,9 @@
   function updateReadingNote() {
     $('reading-scope').hidden=state.reading!=='wasl';
     $('dialog-reading-scope').hidden=state.reading!=='wasl';
-    $('color-context').textContent=state.reading==='waqf'?'لون المد العارض للسكون يُطبّق عند الوقف على رأس الآية.':'عند وصل الآيات تختفي علامة المد العارض؛ أحكام الربط بين آيتين غير مكتملة في هذه النسخة.';
+    $('color-context').textContent=state.reading==='waqf'?'لون المد العارض للسكون يُطبّق عند الوقف على رأس الآية.':'عند وصل الآيات تختفي علامة المد العارض؛ وتظهر أحكام النون والتنوين والنقل بين الآيتين.';
   }
-  const priorities = {required:8,lin:7,badal:7,stop:6,naql:6,ghunna:5,heavy:4,qalqala:3,silent:2};
+  const priorities = {required:8,lin:7,badal:7,stop:6,naql:6,ghunna:5,taqlil:4,ibdal:4,heavy:4,qalqala:3,silent:2};
   try {
     const value=JSON.parse(localStorage.getItem(bookmarkKey));
     if([1,2].includes(value?.surah) && Number.isInteger(value.ayah) && value.ayah>=1 && value.ayah<=(value.surah===1?7:286)) bookmark=value;
@@ -42,12 +42,12 @@
   const fetchJSON = async path => {const r=await fetch(path);if(!r.ok)throw Error('missing '+path);return r.json();};
   async function getData(surah) {
     if(!dataCache.has(surah)) {
-      const p=Promise.all([fetchJSON(surah===1?'data/warsh.json':'data/baqara.json'),fetchJSON(surah===1?'data/fatiha-annotations.json?v=13':'data/baqara-annotations.json?v=16')]).then(([verses,annotations])=>{
+      const p=Promise.all([fetchJSON(surah===1?'data/warsh.json':'data/baqara.json'),fetchJSON(surah===1?'data/fatiha-annotations.json?v=17':'data/baqara-annotations.json?v=17')]).then(([verses,annotations])=>{
         const expected=surah===1?7:286;
         if(verses.length!==expected || verses.some((v,i)=>v.sura_no!==surah || v.aya_no!==i+1))throw Error('verse sequence');
         const rules={};
         if(surah===1) {
-          for(const [n,items] of Object.entries(annotations.rules)) rules[n]=items.map((r,i)=>({...r,targets:annotations.targets[n][i],hint:fatihaHint(r),source:'https://d1.islamhouse.com/data/ar/ih_books/single_010/ar-elbasit.pdf'}));
+          for(const [n,items] of Object.entries(annotations.rules)) rules[n]=items.map((r,i)=>({...r,targets:annotations.targets[n][i],hint:fatihaHint(r),source:r.reference?'':'https://d1.islamhouse.com/data/ar/ih_books/single_010/ar-elbasit.pdf'}));
         } else {
           if(annotations.length!==expected)throw Error('annotation sequence');
           for(const row of annotations) rules[row.aya_no]=row.rules;
@@ -93,7 +93,7 @@
   }
   function applies(r) {return r.when==='both' || r.when===state.reading;}
   function ruleColor(rule) {
-    const colors={required:'#a51030',stop:'#ba482f',heavy:'#155daf',ghunna:'#28733c',qalqala:'#8050a4',badal:'#996024',silent:'#777b7e',naql:'#00766c',lin:'#893d76'};
+    const colors={required:'#a51030',stop:'#ba482f',heavy:'#155daf',ghunna:'#28733c',qalqala:'#8050a4',badal:'#996024',silent:'#777b7e',naql:'#00766c',lin:'#893d76',taqlil:'#6b6400',ibdal:'#4a4e9e'};
     return colors[rule.color] || (rule.title.includes('مد')?'#ae273a':rule.title.includes('تفخيم')?'#155daf':'#286651');
   }
   function letterPaint(v,wi) {
@@ -118,6 +118,8 @@
       if(state.colored) {
         if(state.surah===1) {type=glyph.type;if(type==='stop'&&state.reading!=='waqf')type='';if(state.reading==='wasl'&&glyph.initial)type='silent';}
         else type=(glyph.letters||[]).map(ci=>paint[ci]).filter(Boolean).sort((a,b)=>(priorities[b]||0)-(priorities[a]||0))[0]||'';
+        // Grey means « not pronounced »: a ligature with a pronounced letter keeps its ink.
+        if(state.surah===2&&type==='silent'&&glyph.letters.some(ci=>paint[ci]!=='silent'))type='';
       }
       appendGlyph(svg,glyph,type);
     }
@@ -214,7 +216,7 @@
     const items=state.surah===1?[
       ['required','مد لازم','٦ حركات، في الوصل والوقف'],['stop','مد عارض للسكون','٢ أو ٤ أو ٦ حركات عند الوقف'],['heavy','تفخيم','الحرف الملوّن يُقرأ مفخمًا'],['silent','حرف غير منطوق','بحسب موضعه وطريقة الوصل']
     ]:[
-      ['required','مد ست حركات','اللازم والمتصل والمنفصل على وجه القراءة المعروض'],['stop','مد عارض للسكون','٢ أو ٤ أو ٦ حركات عند الوقف'],['heavy','تفخيم وتغليظ','حروف الاستعلاء والراء واللام في مواضع مختارة'],['silent','حرف غير منطوق','بحسب موضعه وطريقة الوصل'],['ghunna','غنة','مواضع مختارة من الغنة والإخفاء والإدغام'],['qalqala','قلقلة','قطب جد عند السكون'],['badal','مد بدل','٢ أو ٤ أو ٦ بحسب وجه الأزرق'],['lin','مد اللين المهموز','التوسط ٤ حركات على الوجه المعروض؛ راجع البطاقة لأحكام الوقف'],['naql','نقل حركة الهمزة','الحرف الذي تلقى الحركة عند وصل الكلمتين أو لام التعريف']
+      ['required','مد ست حركات','اللازم والمتصل والمنفصل على وجه القراءة المعروض'],['stop','مد عارض للسكون','٢ أو ٤ أو ٦ حركات عند الوقف'],['heavy','تفخيم وتغليظ','حروف الاستعلاء والراء واللام في مواضع مختارة'],['silent','حرف غير منطوق','بحسب موضعه وطريقة الوصل'],['ghunna','غنة','مواضع مختارة من الغنة والإخفاء والإدغام'],['qalqala','قلقلة','قطب جد عند السكون'],['badal','مد بدل','٢ أو ٤ أو ٦ بحسب وجه الأزرق'],['lin','مد اللين المهموز','التوسط ٤ حركات على الوجه المعروض؛ راجع البطاقة لأحكام الوقف'],['taqlil','تقليل','الألف بين الفتح والإمالة، قولًا واحدًا أو على الوجه المقدّم'],['ibdal','إبدال وتسهيل','همزة مفردة مبدلة، أو همزة ثانية من كلمتين'],['naql','نقل حركة الهمزة','الحرف الذي تلقى الحركة عند وصل الكلمتين أو لام التعريف']
     ];
     $('legend-items').replaceChildren();
     for(const [type,title,detail] of items) {

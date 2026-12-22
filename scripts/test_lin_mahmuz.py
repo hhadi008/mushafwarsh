@@ -44,7 +44,7 @@ class LinTests(unittest.TestCase):
     def test_corpus_and_v15_preservation(self):
         verses=json.loads((ROOT/'data/baqara.json').read_text(encoding='utf8'))
         rows=json.loads((ROOT/'data/baqara-annotations.json').read_text(encoding='utf8'))
-        baseline=json.loads((ROOT/'scripts/fixtures/lin-baseline-v15.json').read_text(encoding='utf8'))
+        baseline=json.loads((ROOT/'scripts/fixtures/lin-baseline-v17.json').read_text(encoding='utf8'))
         actual=[]
         for v,row in zip(verses,rows):
             lin=[r for r in row['rules'] if r['kind']=='lin-mahmuz']

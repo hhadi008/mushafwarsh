@@ -1,0 +1,60 @@
+VERSION 17 — TAJWID SELON LE LIVRE DE RÉFÉRENCE
+
+RÉFÉRENCE
+المغني المفيد في علم التجويد برواية ورش عن نافع من طريق الأزرق، فتيحة الزويني
+Les numéros sont ceux des pages imprimées ; la page du PDF fourni est ce numéro plus 1.
+Quand le livre donne deux lectures, l'application montre celle qu'il préfère,
+avec le tawassut du badal. La carte signale l'autre lecture.
+
+INDICATIONS FAUSSES CORRIGÉES DANS AL-BAQARA
+- Madd naturel sur une hamzat al-wasl muette : والذين، والله، وادعوا (p. 137, 168).
+- Madd naturel sur l'alif muet laissé par le naql : الارض، الانهار (p. 157-159).
+- Madd naturel qui tombe devant une hamzat al-wasl : لقوا الذين (p. 139, 175).
+- Madd badal après naql noté naturel : الاخرة، اٰمن ; et باءو، فاءو (p. 143-144).
+- Rāʾ : إسراءيل et الرفث emphatiques ; rāʾ devant un alif incliné et rāʾ à
+  tanwīn kasra légères (p. 112-118).
+- Mīm voyellée prise pour une mīm sākina : اليتٰم۪ى، بسيمٰ۪هم.
+- ألا (v. 13) et إلى (v. 142, 213) pris pour des articles ou des hamzat al-wasl.
+- Lām de الذي، التي، اليل : idghām dans une lām, et non dans la lettre
+  suivante (p. 130-131). Lām de الٰن : qamariyya (p. 129).
+- Le gris veut dire « non prononcé » : il ne couvre plus une ligature ou un
+  tanwīn dont la lettre se prononce. Même correction dans Al-Fatiha.
+- « الإقلاب » devient « القلب », terme retenu par le livre (p. 97).
+
+RÈGLES AJOUTÉES DANS AL-BAQARA
+- التقليل : 137 (p. 183-191). Couleur olive.
+- إبدال الهمزة المفردة : 80 (p. 154-156). Couleur indigo.
+- الهمزتان من كلمتين : 8 (p. 161-165). Couleur indigo.
+- Règles de la nūn et du tanwīn entre deux versets, en mode liaison : 47.
+- الإدغام الصغير : 15 (p. 131-133, 177-182).
+- الإظهار المطلق : 10 (p. 96).
+- ياءات الزوائد : 2 (p. 202-203).
+- Lām à deux lectures : 2 (p. 123-127). Rāʾ sans indication : 5.
+- Madd ʿāriḍ manquant en fin de verset : 4.
+- Hamzat al-wasl sans carte, dont celle du nom d'Allah et des verbes.
+- Wāw muet de أولئك، أولي.
+
+AL-FATIHA
+Cartes ajoutées : همزة الوصل (10), حروف الاستعلاء (9), lām de الذين.
+
+NON TRAITÉ
+- Les chapitres du waqf et de ياء الإضافة n'ont pas été comparés au livre.
+- L'arrêt au milieu d'un verset n'est pas simulé.
+- Le contrôle est automatique. Une relecture par un maître reste nécessaire.
+
+FICHIERS
+Les règles nouvelles sont dans scripts/usul.py ; scripts/build_baqara.py produit
+les cartes. Ne pas modifier data/baqara-annotations.json à la main.
+scripts/fixtures/audit-v16.json conserve chaque cas relevé par l'audit.
+Les empreintes naql-baseline-v17 et lin-baseline-v17 remplacent les v14 et v15 :
+les autres règles ont changé volontairement. L'empreinte de word-glyphs.js a
+changé pour 7 couleurs d'Al-Fatiha ; aucun tracé n'a été modifié.
+
+VÉRIFICATIONS
+python scripts/build_baqara.py --annotations-only
+python -B scripts/test_usul.py
+python -B scripts/test_naql.py
+python -B scripts/test_lin_mahmuz.py
+node scripts/regression.cjs
+node scripts/check_tajwid.cjs
+node scripts/check_damma.cjs

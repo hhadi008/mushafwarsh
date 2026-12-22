@@ -114,3 +114,6 @@ select:focus-visible{outline:3px solid #a88439;outline-offset:3px}
 .rule-context{font-family:Warsh,serif;font-size:32px;line-height:2.1;text-align:center;padding:8px 2px;border-bottom:1px solid #d1dccd;margin-bottom:8px}
 .rule-explanation{max-height:none;overflow:visible}
 .rule-explanation .reference-note{font-size:16px;color:#53665e;line-height:1.4;margin-top:8px}
+
+.tajwid-taqlil{color:#6b6400}.tajwid-ibdal{color:#4a4e9e}
+.quran-word .tajwid-taqlil{fill:#6b6400}.quran-word .tajwid-ibdal{fill:#4a4e9e}
